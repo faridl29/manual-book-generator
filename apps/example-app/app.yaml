@@ -1,0 +1,57 @@
+app_name: "Aplikasi Demo"
+base_url: "https://demo.example.com"
+environment: "demo" # staging | demo | produksi
+language: "Indonesia"
+tone: "resmi" # resmi (gaya laporan/dokumen resmi) | ramah (gaya kasual)
+output_dir: "./manual-output"
+storage_state_path: ".auth/example-app_state.json"
+
+viewport:
+  width: 1366
+  height: 768
+locale: "id-ID"
+
+auth:
+  login_url: "https://demo.example.com/login"
+  username: "demo.admin"
+  password_env: "DEMO_APP_PASSWORD"
+  username_selector: "name:username"
+  password_selector: "name:password"
+  submit_selector: "button:Masuk"
+  success_selector: "testid:dashboard-header"
+  role: "Admin"
+
+branding:
+  version: "1.0"
+  author: "Tim Dokumentasi"
+  primary_color: "#1d4ed8"
+  logo_path: ""
+
+safety:
+  read_only: false
+  mask_selectors:
+    - "[data-pii='true']"
+    - ".user-email"
+    - ".phone-number"
+  spinner_selectors:
+    - ".loading"
+    - ".spinner"
+    - "[aria-busy='true']"
+    - ".skeleton"
+
+llm:
+  provider: "openai" # openai (OpenAI, DeepSeek, Ollama, OpenRouter) | anthropic | gemini
+  model: "gpt-4o-mini"
+  api_key_env: "LLM_API_KEY"
+  base_url: "" # bisa di-override langsung dari .env (LLM_PROVIDER, LLM_BASE_URL, LLM_MODEL, LLM_API_KEY)
+  temperature: 0.2
+
+scope:
+  mode: "all" # "all" (seluruh aplikasi di menu) | "selected" (hanya modul tertentu)
+  modules: [] # mis. ["Pesanan", "Pelanggan"] atau ["/orders"] — dipakai jika mode: "selected"
+  exclude:
+    - "logout"
+    - "keluar"
+  max_pages: 10
+  max_depth: 2 # 1 = halaman utama menu saja, 2 = rekursif ke tab/sub-halaman/detail
+  max_subpages: 4 # maksimal sub-halaman/tab per modul

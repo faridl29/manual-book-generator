@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Pelanggan</title></head>
+<body>
+  <h1>Daftar Pelanggan</h1>
+  <nav>
+    <a href="/index.html">Beranda</a>
+    <a href="/orders.html">Pesanan</a>
+  </nav>
+  <button data-testid="btn-tambah-pelanggan" onclick="document.getElementById('form-pelanggan').style.display='block'">Tambah Pelanggan</button>
+  <form id="form-pelanggan" method="POST" action="/api/customers" style="display:none">
+    <input type="text" name="customer_name" placeholder="Nama Pelanggan" value="secret-val" />
+    <input type="text" name="city" placeholder="Kota" />
+    <button type="submit" id="btn-simpan">Simpan</button>
+  </form>
+  <button id="btn-hapus" onclick="fetch('/api/customers/1', {method:'DELETE'})">Hapus</button>
+</body>
+</html>

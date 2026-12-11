@@ -1,0 +1,70 @@
+# =========================
+# Secrets & Environment
+# =========================
+.env
+.env.*
+!.env.example
+apps/**/.env
+
+# =========================
+# Auth Sessions & Cookies
+# =========================
+.auth/
+*_state.json
+*storage_state*.json
+
+# =========================
+# Generated Manual Outputs
+# =========================
+manual-output/
+.explore_tmp/
+downloads/
+*.bak
+*.generated.yaml
+
+# =========================
+# Target App Configs (keep example-app template only)
+# =========================
+apps/*
+!apps/example-app/
+!apps/example-app/**
+
+# =========================
+# Python & Virtual Env
+# =========================
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# =========================
+# Playwright Artifacts
+# =========================
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# =========================
+# OS & Editor
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

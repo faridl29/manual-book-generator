@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Beranda Demo</title></head>
+<body>
+  <header data-testid="dashboard-header">Aplikasi Demo</header>
+  <nav>
+    <a href="/customers.html">Pelanggan</a>
+    <a href="/orders.html">Pesanan</a>
+    <a href="https://evil.example.com/ad">Iklan Luar</a>
+    <a href="/logout">Keluar</a>
+  </nav>
+  <div class="cookie-banner">
+    <span>Kami menggunakan cookie.</span>
+    <button id="dismiss-cookie" onclick="this.parentElement.style.display='none'">Tutup</button>
+  </div>
+  <main>
+    <p>Kontak admin: admin@example.com | 081234567890</p>
+    <button id="btn-confirm" onclick="confirm('Yakin lanjut?')">Konfirmasi Dialog</button>
+    <button id="btn-popup" onclick="window.open('/orders.html', '_blank')">Buka Tab Baru</button>
+    <iframe id="demo-frame" src="/frame.html" width="300" height="80"></iframe>
+  </main>
+</body>
+</html>

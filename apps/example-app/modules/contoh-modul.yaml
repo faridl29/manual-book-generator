@@ -1,0 +1,41 @@
+id: "pelanggan"
+title: "Pelanggan"
+intro: "Modul ini digunakan untuk melihat daftar pelanggan dan menambahkan data pelanggan baru."
+target_role: "Admin / Staf Operasional"
+prerequisites:
+  - "Sudah masuk ke aplikasi menggunakan akun Admin"
+
+workflows:
+  - name: "Menambahkan Pelanggan Baru"
+    goal: "Mendaftarkan pelanggan baru ke dalam sistem"
+    steps:
+      - action: "goto"
+        value: "/customers"
+        title: "Buka halaman Pelanggan"
+        description: "Buka menu Pelanggan dari navigasi utama. Daftar pelanggan akan tampil di layar."
+        selector: "testid:btn-tambah-pelanggan"
+
+      - action: "click"
+        title: "Klik tombol Tambah Pelanggan"
+        description: "Klik Tambah Pelanggan untuk membuka formulir pendaftaran pelanggan baru."
+        selector: "testid:btn-tambah-pelanggan"
+
+      - action: "fill"
+        title: "Isi data pelanggan"
+        description: "Masukkan nama pelanggan dan kota pada kolom yang tersedia, lalu periksa kembali isian."
+        fields:
+          - selector: "name:customer_name"
+            value: "DEMO Pelanggan A"
+            label: "Nama Pelanggan"
+          - selector: "name:city"
+            value: "Jakarta"
+            label: "Kota"
+        note: "Gunakan awalan DEMO untuk data uji coba agar mudah dikenali dan dibersihkan."
+        note_type: "tip"
+
+      - action: "note_only"
+        title: "Simpan data pelanggan"
+        description: "Klik Simpan untuk menyimpan data pelanggan baru ke sistem."
+        selector: "button:Simpan"
+        note: "Langkah ini tidak dijalankan otomatis bila terhubung ke data sensitif."
+        note_type: "warning"
